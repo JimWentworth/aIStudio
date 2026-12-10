@@ -1,0 +1,6 @@
+{
+  "name": "The 2026 Expert Prompt",
+  "description": "An interactive visual essay and simulator exploring how to break AI framing locks using root-cause prompting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
