@@ -18,4 +18,10 @@ export const GUIDE_REGISTRY: GuideEntry[] = [
     speaker: 'Terence Tao (Harvard Science Book Talk)',
     topic: 'Six Mathematical Pillars & AI Proof Abundance',
   },
+  {
+    directory: 'foundations-deep-learning',
+    title: 'MIT 6.S191: Foundations of Deep Learning',
+    speaker: 'Alexander Amini (MIT)',
+    topic: 'Perceptrons, Gradient Descent & Backpropagation',
+  },
 ];
