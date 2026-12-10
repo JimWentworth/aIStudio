@@ -1,44 +1,23 @@
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
-import { ParadoxVisualizer } from './components/ParadoxVisualizer';
-import { PipelineDiagram } from './components/PipelineDiagram';
-import { DomainSimulator } from './components/DomainSimulator';
-import { PromptAnatomyComposer } from './components/PromptAnatomyComposer';
-import { buildComposedPrompt } from './data/expertPromptData';
-
-const DEFAULT_DOMAIN = 'UI & Visual Design';
-const DEFAULT_GOAL =
-  'Redesign an onboarding dashboard where new users keep dropping off';
+import { ConstellationHero } from './components/ConstellationHero';
+import { SixEssentialsSandbox } from './components/SixEssentialsSandbox';
+import { BridgeExplorer } from './components/BridgeExplorer';
+import { MathTwoVisualizer } from './components/MathTwoVisualizer';
+import { PillarId, YOUTUBE_WATCH_URL } from './data/sixMathData';
 
 export default function App() {
-  const [domainInput, setDomainInput] = useState<string>(DEFAULT_DOMAIN);
-  const [goalInput, setGoalInput] = useState<string>(DEFAULT_GOAL);
-  const [headerCopied, setHeaderCopied] = useState<boolean>(false);
+  const [selectedPillar, setSelectedPillar] = useState<PillarId>('numbers');
 
-  const handleSendToComposer = (domain: string, goal: string) => {
-    setDomainInput(domain);
-    setGoalInput(goal);
-    const el = document.getElementById('composer');
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  const handleHeaderCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(
-        buildComposedPrompt(domainInput, goalInput)
-      );
-      setHeaderCopied(true);
-      window.setTimeout(() => setHeaderCopied(false), 2000);
-    } catch {
-      setHeaderCopied(false);
-    }
-  };
-
-  const handleReset = () => {
-    setDomainInput(DEFAULT_DOMAIN);
-    setGoalInput(DEFAULT_GOAL);
+  const handleOpenInSandbox = (id: PillarId) => {
+    setSelectedPillar(id);
+    scrollToSection('sandbox');
   };
 
   return (
@@ -48,10 +27,10 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between gap-8">
           {/* Zone 1: Single text element wordmark */}
           <a
-            href="#paradox"
+            href="#pillars"
             className="font-serif text-lg font-semibold tracking-tight text-zinc-900 whitespace-nowrap shrink-0"
           >
-            The 2026 Expert Prompt
+            Six Math Essentials
           </a>
 
           {/* Zone 2: 4 single-line nav links */}
@@ -60,28 +39,28 @@ export default function App() {
             aria-label="Primary sections"
           >
             <a
-              href="#paradox"
+              href="#pillars"
               className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
             >
-              The Paradox
+              Constellation
             </a>
             <a
-              href="#pipeline"
+              href="#sandbox"
               className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
             >
-              Pipeline Shift
+              Math Sandbox
             </a>
             <a
-              href="#domains"
+              href="#interconnections"
               className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
             >
-              Domain Examples
+              Interconnections
             </a>
             <a
-              href="#composer"
+              href="#math-two"
               className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
             >
-              Prompt Builder
+              Math 2.0
             </a>
           </nav>
 
@@ -89,49 +68,47 @@ export default function App() {
           <div className="shrink-0">
             <button
               type="button"
-              onClick={handleHeaderCopy}
+              onClick={() => scrollToSection('talk-video')}
               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-zinc-900 text-white rounded-lg hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              {headerCopied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                  <span>Prompt Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Copy 2026 Prompt</span>
-                </>
-              )}
+              Watch Talk
             </button>
           </div>
         </div>
       </header>
 
-      {/* Main Visual Essay & Interactive Diagrams */}
+      {/* Main Interactive Visual Guide */}
       <main className="flex-1">
-        <ParadoxVisualizer />
-        <PipelineDiagram />
-        <DomainSimulator onSendToComposer={handleSendToComposer} />
-        <PromptAnatomyComposer
-          domainInput={domainInput}
-          goalInput={goalInput}
-          onDomainChange={setDomainInput}
-          onGoalChange={setGoalInput}
-          onReset={handleReset}
+        <ConstellationHero
+          selectedPillar={selectedPillar}
+          onSelectPillar={setSelectedPillar}
+          onOpenInSandbox={handleOpenInSandbox}
         />
+        <SixEssentialsSandbox
+          selectedPillar={selectedPillar}
+          onSelectPillar={setSelectedPillar}
+        />
+        <BridgeExplorer onJumpToPillar={handleOpenInSandbox} />
+        <MathTwoVisualizer />
       </main>
 
       {/* Quiet Archival Footer */}
       <footer className="border-t border-zinc-200/80 py-8">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
           <p>
-            Visual guide to the concepts presented by{' '}
-            <span className="text-zinc-800 font-medium">@nate.b.jones</span> ·
-            “AI Hack: The Expert Prompt, Upgraded For 2026”
+            Interactive visual guide to{' '}
+            <a
+              href={YOUTUBE_WATCH_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-800 font-medium hover:underline"
+            >
+              Terence Tao, Six Math Essentials
+            </a>{' '}
+            · Harvard Science Book Talks and Research Lectures
           </p>
           <a
-            href="#paradox"
+            href="#pillars"
             className="text-zinc-700 hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
           >
             Back to top
