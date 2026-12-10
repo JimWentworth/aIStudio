@@ -44,7 +44,7 @@ export interface PromptClause {
   accentColor: 'cobalt' | 'teal' | 'amber' | 'ink';
 }
 
-export const VIDEO_SRC = '/assets/aistudio/v15044gf0000dbcktmfog65hav67hmj0_a1d07996.mp4';
+export const VIDEO_SRC = './assets/aistudio/v15044gf0000dbcktmfog65hav67hmj0_a1d07996.mp4';
 
 export const VIDEO_CHAPTERS: VideoChapter[] = [
   {
