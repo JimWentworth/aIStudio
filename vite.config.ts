@@ -29,6 +29,15 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          expertPrompt: path.resolve(__dirname, 'expert-prompt/index.html'),
+          sixMathEssentials: path.resolve(__dirname, 'six-math-essentials/index.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Play, RotateCcw, Eye, Compass } from 'lucide-react';
-import { MATH_PILLARS, PillarId } from '../data/sixMathData';
+import { MATH_PILLARS, PillarId } from './sixMathData';
 
 interface SixEssentialsSandboxProps {
   selectedPillar: PillarId;

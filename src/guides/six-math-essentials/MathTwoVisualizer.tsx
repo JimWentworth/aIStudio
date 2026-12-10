@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AlertTriangle, CheckCircle2 } from 'lucide-react';
-import { MATH_ERA_SHIFTS } from '../data/sixMathData';
+import { MATH_ERA_SHIFTS } from './sixMathData';
 
 export const MathTwoVisualizer: React.FC = () => {
   // 0 = Historical Proof Scarcity (Math 1.0), 100 = AI Proof Abundance (Math 2.0)

@@ -6,7 +6,7 @@ import {
   TALK_HIGHLIGHTS,
   YOUTUBE_EMBED_URL,
   YOUTUBE_WATCH_URL,
-} from '../data/sixMathData';
+} from './sixMathData';
 
 interface ConstellationHeroProps {
   selectedPillar: PillarId;

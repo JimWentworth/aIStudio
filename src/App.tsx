@@ -1,120 +1,61 @@
-import { useState } from 'react';
-import { ConstellationHero } from './components/ConstellationHero';
-import { SixEssentialsSandbox } from './components/SixEssentialsSandbox';
-import { BridgeExplorer } from './components/BridgeExplorer';
-import { MathTwoVisualizer } from './components/MathTwoVisualizer';
-import { PillarId, YOUTUBE_WATCH_URL } from './data/sixMathData';
+import { ArrowUpRight } from 'lucide-react';
+import { GUIDE_REGISTRY } from './guides/registry';
 
 export default function App() {
-  const [selectedPillar, setSelectedPillar] = useState<PillarId>('numbers');
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleOpenInSandbox = (id: PillarId) => {
-    setSelectedPillar(id);
-    scrollToSection('sandbox');
-  };
-
   return (
     <div className="min-h-screen bg-[#F7F6F2] text-zinc-900 flex flex-col">
-      {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 bg-[#F7F6F2]/95 backdrop-blur-xs border-b border-zinc-200/80">
-        <div className="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between gap-8">
-          {/* Zone 1: Single text element wordmark */}
-          <a
-            href="#pillars"
-            className="font-serif text-lg font-semibold tracking-tight text-zinc-900 whitespace-nowrap shrink-0"
-          >
-            Six Math Essentials
-          </a>
-
-          {/* Zone 2: 4 single-line nav links */}
-          <nav
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-600"
-            aria-label="Primary sections"
-          >
-            <a
-              href="#pillars"
-              className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
-            >
-              Constellation
-            </a>
-            <a
-              href="#sandbox"
-              className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
-            >
-              Math Sandbox
-            </a>
-            <a
-              href="#interconnections"
-              className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
-            >
-              Interconnections
-            </a>
-            <a
-              href="#math-two"
-              className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
-            >
-              Math 2.0
-            </a>
-          </nav>
-
-          {/* Zone 3: 1 primary action */}
-          <div className="shrink-0">
-            <button
-              type="button"
-              onClick={() => scrollToSection('talk-video')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-zinc-900 text-white rounded-lg hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Watch Talk
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Interactive Visual Guide */}
-      <main className="flex-1">
-        <ConstellationHero
-          selectedPillar={selectedPillar}
-          onSelectPillar={setSelectedPillar}
-          onOpenInSandbox={handleOpenInSandbox}
-        />
-        <SixEssentialsSandbox
-          selectedPillar={selectedPillar}
-          onSelectPillar={setSelectedPillar}
-        />
-        <BridgeExplorer onJumpToPillar={handleOpenInSandbox} />
-        <MathTwoVisualizer />
-      </main>
-
-      {/* Quiet Archival Footer */}
-      <footer className="border-t border-zinc-200/80 py-8">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>
-            Interactive visual guide to{' '}
-            <a
-              href={YOUTUBE_WATCH_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-800 font-medium hover:underline"
-            >
-              Terence Tao, Six Math Essentials
-            </a>{' '}
-            · Harvard Science Book Talks and Research Lectures
+      <main className="flex-1 max-w-3xl w-full mx-auto px-6 py-16 sm:py-24">
+        <header className="pb-8 border-b border-zinc-200">
+          <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-3">
+            Directory Index
           </p>
-          <a
-            href="#pillars"
-            className="text-zinc-700 hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
-          >
-            Back to top
-          </a>
-        </div>
-      </footer>
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-zinc-900">
+            Interactive Visual Guides
+          </h1>
+          <p className="text-sm sm:text-base text-zinc-600 mt-2 leading-relaxed">
+            Each talk and concept guide lives in its own standalone directory.
+          </p>
+        </header>
+
+        <ol className="divide-y divide-zinc-200/80 border-b border-zinc-200/80">
+          {GUIDE_REGISTRY.map((guide, index) => (
+            <li key={guide.directory}>
+              <a
+                href={`./${guide.directory}/`}
+                className="group py-6 flex items-baseline justify-between gap-6 hover:bg-white/60 -mx-4 px-4 rounded-lg transition-colors"
+              >
+                <div className="flex items-baseline gap-4 min-w-0">
+                  <span className="font-mono text-xs text-zinc-400 tabular-nums shrink-0">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="font-serif text-xl font-medium text-zinc-900 group-hover:text-[#1D4ED8] transition-colors">
+                      {guide.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-zinc-500 mt-1">
+                      {guide.speaker} · {guide.topic} ·{' '}
+                      <span className="font-mono text-zinc-400">/{guide.directory}/</span>
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 group-hover:text-[#1D4ED8] whitespace-nowrap shrink-0">
+                  <span>Open</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+
+        <aside className="mt-10 pt-6 text-sm text-zinc-600 leading-relaxed max-w-2xl">
+          <p className="font-serif italic text-zinc-800 mb-1.5">
+            A note of gratitude to the original authors and speakers
+          </p>
+          <p>
+            All core ideas belong to the speakers, writers, and educators credited above. Thank you for sharing your thinking so openly—and sincere apologies for any nuance lost, compressed, or imperfectly translated in turning your talks into interactive visuals.
+          </p>
+        </aside>
+      </main>
     </div>
   );
 }

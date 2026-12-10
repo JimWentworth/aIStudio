@@ -4,7 +4,7 @@ import {
   BRIDGE_SCENARIOS,
   MATH_PILLARS,
   PillarId,
-} from '../data/sixMathData';
+} from './sixMathData';
 
 interface BridgeExplorerProps {
   onJumpToPillar: (id: PillarId) => void;
