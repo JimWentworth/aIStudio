@@ -36,6 +36,7 @@ export default defineConfig(() => {
           expertPrompt: path.resolve(__dirname, 'expert-prompt/index.html'),
           sixMathEssentials: path.resolve(__dirname, 'six-math-essentials/index.html'),
           foundationsDeepLearning: path.resolve(__dirname, 'foundations-deep-learning/index.html'),
+          stoicOneLiners: path.resolve(__dirname, 'stoic-one-liners/index.html'),
         },
       },
     },

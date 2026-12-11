@@ -24,4 +24,10 @@ export const GUIDE_REGISTRY: GuideEntry[] = [
     speaker: 'Alexander Amini (MIT)',
     topic: 'Perceptrons, Gradient Descent & Backpropagation',
   },
+  {
+    directory: 'stoic-one-liners',
+    title: 'Five All-Time Stoic One-Liners',
+    speaker: 'Ryan Holiday (@dailystoic)',
+    topic: 'Epictetus, Seneca, Marcus Aurelius & Zeno',
+  },
 ];
