@@ -37,6 +37,7 @@ export default defineConfig(() => {
           sixMathEssentials: path.resolve(__dirname, 'six-math-essentials/index.html'),
           foundationsDeepLearning: path.resolve(__dirname, 'foundations-deep-learning/index.html'),
           stoicOneLiners: path.resolve(__dirname, 'stoic-one-liners/index.html'),
+          pVsNp: path.resolve(__dirname, 'p-vs-np/index.html'),
         },
       },
     },

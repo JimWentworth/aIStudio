@@ -30,4 +30,10 @@ export const GUIDE_REGISTRY: GuideEntry[] = [
     speaker: 'Ryan Holiday (@dailystoic)',
     topic: 'Epictetus, Seneca, Marcus Aurelius & Zeno',
   },
+  {
+    directory: 'p-vs-np',
+    title: 'P vs NP: Solving vs. Verifying',
+    speaker: 'Commingled Bits (@CommingledBits)',
+    topic: 'Computational Complexity & NP-Completeness',
+  },
 ];
