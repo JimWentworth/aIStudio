@@ -36,4 +36,10 @@ export const GUIDE_REGISTRY: GuideEntry[] = [
     speaker: 'Commingled Bits (@CommingledBits)',
     topic: 'Computational Complexity & NP-Completeness',
   },
+  {
+    directory: 'data-center-impacts',
+    title: 'Environmental Impacts of Data Centers',
+    speaker: 'Andrew Rehn (Prairie Rivers Network / CITL)',
+    topic: 'AI Energy Demand, Water Cooling, Grid & Policy',
+  },
 ];

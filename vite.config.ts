@@ -38,6 +38,7 @@ export default defineConfig(() => {
           foundationsDeepLearning: path.resolve(__dirname, 'foundations-deep-learning/index.html'),
           stoicOneLiners: path.resolve(__dirname, 'stoic-one-liners/index.html'),
           pVsNp: path.resolve(__dirname, 'p-vs-np/index.html'),
+          dataCenterImpacts: path.resolve(__dirname, 'data-center-impacts/index.html'),
         },
       },
     },
